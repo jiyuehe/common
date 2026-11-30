@@ -186,11 +186,12 @@ def crop_image(image_file_name): # crop image to remove excess whitespace
 
     threshold = 245  # define near-white as background
     mask = np.any(data[:, :, :3] < threshold, axis=2)
-    coords = np.argwhere(mask)
-    y0, x0 = coords.min(axis=0)
-    y1, x1 = coords.max(axis=0) + 1
+    rows = np.flatnonzero(mask.any(axis=1))
+    cols = np.flatnonzero(mask.any(axis=0))
+    if rows.size == 0:
+        return
 
-    img.crop((x0, y0, x1, y1)).save(image_file_name)
+    img.crop((cols[0], rows[0], cols[-1] + 1, rows[-1] + 1)).save(image_file_name)
 
 # electroanatomical maps
 # ==================================================
@@ -292,7 +293,7 @@ def electroanatomical_map_on_voxel_cube(voxel, value_voxel, color_tpye, fig_name
 
     output_path = Path(fig_name)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.write_html(output_path.with_suffix(".html"), include_plotlyjs=True)
+    # fig.write_html(output_path.with_suffix(".html"), include_plotlyjs=True)
     fig.write_image(output_path, scale=2)
     crop_image(output_path)
 
