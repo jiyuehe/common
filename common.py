@@ -293,7 +293,7 @@ def electroanatomical_map_on_voxel_cube(voxel, value_voxel, color_tpye, fig_name
 
     output_path = Path(fig_name)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    # fig.write_html(output_path.with_suffix(".html"), include_plotlyjs=True)
+    fig.write_html(output_path.with_suffix(".html"), include_plotlyjs=True)
     fig.write_image(output_path, scale=2)
     crop_image(output_path)
 
